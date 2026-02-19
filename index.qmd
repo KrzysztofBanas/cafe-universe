@@ -1,0 +1,106 @@
+---
+title: "Homemade Pastries - Cafe Universe"
+---
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(readxl)
+library(dplyr)
+
+oferta <- read_excel("oferta.xlsx")
+
+generuj_karte <- function(row) {
+  cat(paste0(
+    "::: {.product-card}\n",
+    "### ", row$name, "\n",
+    "![", row$name, "](", row$image, "){width=100%}\n\n",
+    "**Description:** ", row$description, "\n\n",
+    "📏 **Size:** ", row$size, "  \n",
+    "📦 **Min. order:** ", row$min_order, "  \n",
+    "🌿 **Ingredients:** ", row$ingredients, "\n\n",
+    "#### ", row$price, "\n\n",
+    "::: {.order-info}\n",
+    "⏰ *Order at least ", row$days_notice, " days in advance*\n",
+    ":::\n",
+    ":::\n\n"
+  ))
+}
+```
+
+
+
+
+::: {layout-ncol=2}
+
+```{r}
+#| echo: false
+#| results: asis
+for(i in 1:nrow(oferta)) {
+  generuj_karte(oferta[i, ])
+}
+```
+
+:::
+
+
+
+## Customer Reviews ⭐️
+
+::: {layout-ncol=2}
+::: {.testimonial-box}
+"The Heart-shape Gingerbread is a masterpiece. My guests were absolutely delighted!"
+<span class="testimonial-author">— Anna </span>
+:::
+
+::: {.testimonial-box}
+"Best muffins ever. You can really taste the quality of the ingredients."
+<span class="testimonial-author">— Mark T</span>
+:::
+:::
+
+
+## Availability Calendar 🗓️
+
+
+::: {.availability-table}
+
+| Week | Status | Notes |
+|:---:|:---:|:---|
+| **Feb 16 - Feb 22** | <span class="status-badge status-busy">Limited</span> | Only Sunday slots available |
+| **Feb 23 - Mar 01** | <span class="status-badge status-available">Available</span> | Taking all orders |
+| **Mar 02 - Mar 08** | <span class="status-badge status-available">Available</span> | Open for bookings |
+
+:::
+
+
+## FAQ 💡
+
+::: {.faq-container}
+
+<details>
+  <summary>How do I place an order?</summary>
+  <p>You can place an order by filling out the contact form below or by giving us a call. Please ensure you place your order at least 2-3 days in advance, as specified in the product description.</p>
+</details>
+
+<details>
+  <summary>Do you offer delivery?</summary>
+  <p>We offer free local pick-up at our home bakery. For orders over $50, we provide home delivery within the city limits. Smaller orders may incur a $15 delivery fee.</p>
+</details>
+
+<details>
+  <summary>What ingredients do you use?</summary>
+  <p>We pride ourselves on using only the best: 82% real dairy butter, free-range eggs, and premium Belgian chocolate. We never use artificial preservatives or margarine.</p>
+</details>
+
+<details>
+  <summary>Can I request a custom cake or flavor?</summary>
+  <p>Absolutely! We love creative challenges. Please use the message field in the order form to describe your dream cake, and we will get back to you with a quote.</p>
+</details>
+
+:::
+
+
+

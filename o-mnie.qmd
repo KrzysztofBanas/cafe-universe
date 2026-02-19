@@ -1,0 +1,24 @@
+---
+title: "My Story"
+---
+
+::: {.column-page-inset}
+::: {layout="[40, 60]"}
+
+![Me at work](oferta/author.png){.rounded-image}
+
+## Welcome to my sweet universe!
+
+My name is Agni, and I believe that the best pastries are made with three things: **premium ingredients**, **patience**, and **a bit of magic**.
+
+Cafe Universe was born from a lifelong love for the scent of fresh dough. What started as baking for family and friends has blossomed into a passion project.
+
+## What makes us special?
+
+* We only use real butter (no margarine!).
+* Our eggs are locally sourced and free-range.
+* Every fruit is hand-picked at the morning market.
+
+I look forward to baking something special for you!
+:::
+:::
